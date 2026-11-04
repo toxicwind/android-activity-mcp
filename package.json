@@ -1,12 +1,12 @@
 {
-  "name": "@estate/android-mcp",
-  "version": "1.14.4",
-  "mcpName": "io.github.estate/android-mcp",
-  "description": "Android MCP server (hard-fork merge of us-all/android-mcp) — ADB device/UI/app control with device profiles (Hisense TV, Pixel 9 Pro XL)",
+  "name": "@fleet/android-activity-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.toxicwind/android-activity-mcp",
+  "description": "Fleet Android activity MCP — enumerate/start app activities over ADB with a cached JSON activity manifest. Fork of @estate/android-mcp (us-all/android-mcp-server).",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "android-mcp": "dist/index.js"
+    "android-activity-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -83,10 +83,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/toxicwind/android-tv-mcp"
+    "url": "https://github.com/toxicwind/android-activity-mcp"
   },
-  "homepage": "https://github.com/toxicwind/android-tv-mcp#readme",
+  "homepage": "https://github.com/toxicwind/android-activity-mcp#readme",
   "bugs": {
-    "url": "https://github.com/toxicwind/android-tv-mcp/issues"
+    "url": "https://github.com/toxicwind/android-activity-mcp/issues"
   }
 }

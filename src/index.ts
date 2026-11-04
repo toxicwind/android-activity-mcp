@@ -60,6 +60,18 @@ import {
   getAppIntents,
 } from "./tools/apps.js";
 
+// Activity tools (this fork's value-add)
+import {
+  listActivitiesSchema,
+  listActivities,
+  startActivitySchema,
+  startActivity,
+  refreshActivityManifestSchema,
+  refreshActivityManifest,
+  getActivityManifestSchema,
+  getActivityManifest,
+} from "./tools/activities.js";
+
 // UI tools
 import {
   takeScreenshotSchema,
@@ -208,7 +220,7 @@ import { registerPrompts } from "./prompts.js";
 await validateConfig();
 
 const server = new McpServer({
-  name: "android-mcp-server",
+  name: "android-activity-mcp",
   version: pkgVersion,
 });
 
@@ -666,6 +678,37 @@ tool(
   "Discover intent actions and deep links supported by an app",
   getAppIntentsSchema.shape,
   wrapToolHandler(getAppIntents),
+);
+
+// ========== Activity tools (this fork's value-add) ==========
+currentCategory = "apps";
+
+tool(
+  "list-activities",
+  "Enumerate all declared activities for a package via dumpsys, resolve the launcher activity, and cache the result to manifests/activities.json. Set refresh=false to serve the cached manifest only.",
+  listActivitiesSchema.shape,
+  wrapToolHandler(listActivities),
+);
+
+tool(
+  "start-activity",
+  "Start a specific activity by component (package + activity class). Accepts fully-qualified or relative ('.MainActivity') class names. Requires ANDROID_MCP_ALLOW_WRITE=true",
+  startActivitySchema.shape,
+  wrapToolHandler(startActivity),
+);
+
+tool(
+  "refresh-activity-manifest",
+  "Re-enumerate activities for the given packages (or all cached packages) and rewrite manifests/activities.json.",
+  refreshActivityManifestSchema.shape,
+  wrapToolHandler(refreshActivityManifest),
+);
+
+tool(
+  "get-activity-manifest",
+  "Read the cached activity manifest: one package or the whole cache.",
+  getActivityManifestSchema.shape,
+  wrapToolHandler(getActivityManifest),
 );
 
 // ========== v1.2.0 — UI tools ==========

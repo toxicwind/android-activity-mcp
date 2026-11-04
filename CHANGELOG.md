@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-11-04
+
+### Added (this fork)
+
+- **`list-activities`** — enumerate all exported activities for a package via
+  `dumpsys package`, with launcher resolution and per-activity intent-filter
+  capture (actions + categories). Handles both the legacy `Activity #N:`
+  format and Android 16's resolver-table format. Cached to
+  `manifests/activities.json` on every call; `refresh: false` serves cache.
+- **`start-activity`** — direct component launch (`am start -n pkg/cls`) with
+  optional intent action and extras (`--es/--ei/--ez/--ef`). Accepts
+  fully-qualified or relative (`.MainActivity`) class names.
+- **`refresh-activity-manifest`** — bulk re-enumeration of a package list (or
+  all cached packages) in one call.
+- **`get-activity-manifest`** — read one entry or the whole cache with zero
+  device round-trips.
+- **`scripts/build-manifest-from-dumps.ts`** — build the manifest from
+  captured dumpsys files; **`scripts/extract-declared-activities.ts`** — merge
+  the full declared-activity list from an APK (aapt2 xmltree) into the manifest.
+- `tests/activities.test.ts` — 13 tests pinning the parser contract against
+  real captured dumpsys output (receivers never leak; filters attach to the
+  resolver entry above them; all component forms normalize).
+- Rebranded `@fleet/android-activity-mcp` v1.0.0; binary `android-activity-mcp`.
+
 ## [1.6.0] - 2026-05-01
 
 ### Added
