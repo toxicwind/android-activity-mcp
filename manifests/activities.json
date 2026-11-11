@@ -755,5 +755,25 @@
     },
     "launcherActivity": "org.mozilla.fennec_fdroid/.App",
     "collectedAt": "2026-11-04T20:36:46.959Z"
+  },
+  "com.hisense.uifac": {
+    "packageName": "com.hisense.uifac",
+    "serial": "10.0.0.225:5555",
+    "activities": [
+      "com.hisense.uifac.FacRootMenu"
+    ],
+    "intentFilters": {
+      "com.hisense.uifac.FacRootMenu": {
+        "actions": [
+          "android.intent.action.MAIN",
+          "com.hisense.uifac.action.FacRootMenu"
+        ],
+        "categories": [
+          "android.intent.category.DEFAULT"
+        ]
+      }
+    },
+    "launcherActivity": null,
+    "collectedAt": "2026-11-08T10:53:46.464Z"
   }
 }
