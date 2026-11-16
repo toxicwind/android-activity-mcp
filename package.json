@@ -2,7 +2,7 @@
   "name": "@fleet/android-activity-mcp",
   "version": "1.0.0",
   "mcpName": "io.github.toxicwind/android-activity-mcp",
-  "description": "Fleet Android activity MCP — enumerate/start app activities over ADB with a cached JSON activity manifest. Fork of @estate/android-mcp (us-all/android-mcp-server).",
+  "description": "Fleet Android activity MCP — enumerate/start app activities over ADB with a cached JSON activity manifest. Fork of @pens/android-mcp (us-all/android-mcp-server).",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
